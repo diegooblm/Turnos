@@ -1,6 +1,6 @@
 # Mi Turno · Versión independiente
 
-App web estática de horarios, débito de horas y previsión de nómina. No necesita cuenta de OpenAI, servidor propio, API key ni base de datos. El reconocimiento de la cuadrícula se ejecuta en el navegador; el archivo de imagen no se transmite al hosting.
+App web estática de horarios, débito de horas, previsión de nómina según convenio y archivo personal de nóminas. No necesita cuenta de OpenAI, servidor propio, API key ni base de datos remota. El reconocimiento de la cuadrícula se ejecuta en el navegador; el archivo de imagen no se transmite al hosting.
 
 ## Publicación gratuita en Vercel
 
@@ -19,12 +19,13 @@ El plan Hobby de Vercel es gratuito para proyectos personales y no comerciales, 
 
 ## Primer uso
 
-- Entra en Ajustes e introduce tu nombre, las horas de contrato, el saldo inicial y los importes de tu nómina.
+- Entra en Ajustes e introduce tu nombre, las horas de contrato, el saldo inicial, las horas semanales de referencia para jornada completa (36 h 40 min por defecto (36,67 h en el campo), editable), categoría, tipo de pagas extra e IRPF. Se calculan las tarifas de convenio automáticamente, o puedes elegir el modo manual.
 - En Horarios, sube una captura completa y recta del cuadrante. La app muestra las cabeceras de las columnas de tu propia imagen; selecciona la que contiene tu nombre y comprueba el año y los siete días antes de guardar. Recuerda la última columna en ese navegador.
 - El calendario distingue trabajo, descanso, días sin registrar y festivos por colores y letras.
 - En Gestionar festivos ya están incluidas las 14 fiestas oficiales de Majadahonda de 2027; puedes añadir las de años posteriores.
 - El débito suma las semanas completas de viernes a jueves.
-- La previsión de nómina calcula los complementos del mes anterior y estima el neto aplicando 6,5 % más el IRPF configurado sobre el bruto.
+- La previsión de nómina calcula los complementos del mes anterior y estima el neto aplicando 6,5 % (editable) más el IRPF configurado sobre el bruto.
+- En Archivo, añade las nóminas en PDF o imagen, asigna un mes de cobro, consúltalas, descárgalas y exporta una copia de seguridad independiente.
 - Exporta los turnos a un archivo .ics desde Horarios.
 
 ## En iPhone
@@ -44,3 +45,35 @@ El reconocimiento óptico está adaptado al formato de cuadrante original (colum
 Fuentes de los festivos de 2027: BOCM (24/12/2026, BOCM-20261224-1; 14/12/2026, BOCM-20261214-29).
 
 Documentación de despliegue: https://vercel.com/docs/builds/configure-a-build
+
+## Actualización desde Mi Turno anterior
+
+Antes de actualizar, exporta la copia de turnos desde Ajustes. Sustituye todos los archivos del repositorio de GitHub por los de este ZIP en la misma ubicación. Vercel volverá a desplegar automáticamente. Si no cambia el dominio, el almacenamiento local anterior se conserva: los usuarios con importes manuales guardados mantienen el modo manual hasta elegir Convenio. Los nuevos usuarios empiezan en modo Convenio con Taquillero/a o dependiente/a (Grupo II, Nivel 1), referencia inicial editable de 36 h 40 min y complementos de quebranto y festivo proporcionales a jornada; se mantienen las categorías restantes, incluidas las de supervisión, gestión y categorías a extinguir. La referencia anterior de 33,85 h se actualiza automáticamente a 36 h 40 min; otras referencias personalizadas se mantienen. Si cambias de dominio, importa la copia de ajustes/turnos y, separadamente, la copia del archivo de nóminas.
+
+## Cálculo del convenio de cines de la Comunidad de Madrid 2026–2028
+
+Fuente: BOCM núm. 205, de 28 de agosto de 2026, BOCM-20260828-7, artículos 20, 22, 38, 39 y 43 y anexos salariales (págs. 53–58). Se incluyen las categorías actuales y las antiguas categorías a extinguir, con las tarifas de cada año. El límite es 1.760 h anuales: el documento no fija una equivalencia semanal universal. En este centro, 20 horas semanales corresponden al 54,545 % de la jornada. Por tanto, la referencia se establece en 36 horas y 40 minutos semanales (110/3 horas, mostradas como 36,67 en Ajustes), y el cálculo utiliza la fracción exacta. Se puede ajustar la referencia según el contrato o el porcentaje de jornada que conste en la nómina. No se presume que esta equivalencia sea universal para todos los centros.
+
+- Salario base mensual: tabla del año de cobro × porcentaje de jornada.
+- Pagas extra: dos completas (julio y diciembre) y dos medias (marzo y octubre). Se pueden prorratear todas, cobrarlas por separado o escoger individualmente cuáles prorratear. Incluyen base y antigüedad reconocida. La previsión supone un mes completo y derecho íntegro a las pagas.
+- Quebranto: cuantía anual del art. 43 repartida en 12 meses. Por defecto, proporcional a jornada y aplicable al grupo de taquilla/dependientes; puede configurarse completo o desactivarse individualmente.
+- Festivo trabajado: tarifa 175 % de la tabla (por turno o día, configurable). Por defecto, se ajusta al porcentaje de jornada; puede aplicarse completa si así se paga en el centro. Los festivos compensados con descanso deben descontarse de las cantidades. Los festivos coincidentes con descanso semanal pueden añadirse manualmente.
+- Nocturnidad: tarifa por hora de la tabla y franja configurada 22:00–06:00. Matinales: tarifa de sesión y, si exceden 2 h 15 min, estimación de las horas adicionales sobre las primeras 2 h; posible plus de almuerzo si se prolongan después de las 14:00. Solo marca matinales especiales fuera de la jornada habitual. Puedes corregir los importes y cantidades si el cómputo efectivo difiere.
+- Complementos de actividad: se aplican las tarifas del año del mes trabajado, aunque se cobren en enero del siguiente año. Fuera de 2026–2028 se requiere modo manual.
+- La previsión utiliza la configuración contractual actual para todos los meses. No calcula atrasos, pagas proporcionales por incorporación, bajas, cabina, quinquenios adquiridos u otros conceptos especiales. El 6,5 % es una aproximación editable; las cotizaciones reales pueden tener bases distintas al bruto pagado (especialmente con pagas no prorrateadas).
+
+## Archivo privado
+
+Las nóminas se almacenan en IndexedDB, localmente, separadas de los horarios. Acepta PDF/JPEG/PNG/WebP/HEIC/HEIF/GIF de hasta 20 MB cada uno. La vista previa puede depender del navegador; la opción Abrir/Descargar conserva el archivo original. Exporta una copia de seguridad del archivo desde esta pestaña; no se incluye en la copia general de Ajustes. Las copias contienen documentos sin cifrar: mantenlas privadas. La eliminación de datos del sitio o el cambio de dominio/dispositivo puede causar pérdida de información. No hay sincronización automática ni datos de empleados incorporados al ZIP.
+
+
+### Actualización segura de una instalación existente
+
+1. En la web antigua, abre Ajustes → Guardar copia. Guarda el JSON privado en Archivos.
+2. Si tienes nóminas guardadas, abre Archivo → Exportar archivo y conserva ese segundo JSON privado. No subas ninguno de estos JSON a GitHub.
+3. En el repositorio de GitHub que ya está conectado a Vercel, sustituye los archivos por los del ZIP descomprimido en la misma ubicación. Conserva el repositorio, la rama de producción y el proyecto de Vercel; no crees uno nuevo. Haz el commit en la rama de producción (normalmente main).
+4. Espera a que el despliegue de producción aparezca como Ready en Vercel. Abre la misma dirección de producción de siempre, en el mismo navegador o desde el mismo icono del iPhone. No uses la URL de una vista previa.
+5. Comprueba horarios, débito, nóminas y Ajustes. En modo Convenio, un contrato de 20 horas mostrará 54,545 % aproximadamente. Si aún ves los cambios antiguos, vuelve a cargar la página; no borres los datos del navegador.
+6. Si no aparecen los datos, comprueba primero que la dirección y el navegador sean los mismos. Solo si faltan, restaura la copia de horarios/ajustes y, en Archivo, importa la copia separada de nóminas. Restaurar los ajustes reemplaza los datos actuales.
+
+La actualización mantiene el identificador de almacenamiento local miturno-v1 y la base de datos de documentos miturno-paydocs-v1. Como no hay sincronización, conserva las copias de cada navegador, perfil o dispositivo que utilices.
