@@ -77,3 +77,20 @@ Las nóminas se almacenan en IndexedDB, localmente, separadas de los horarios. A
 6. Si no aparecen los datos, comprueba primero que la dirección y el navegador sean los mismos. Solo si faltan, restaura la copia de horarios/ajustes y, en Archivo, importa la copia separada de nóminas. Restaurar los ajustes reemplaza los datos actuales.
 
 La actualización mantiene el identificador de almacenamiento local miturno-v1 y la base de datos de documentos miturno-paydocs-v1. Como no hay sincronización, conserva las copias de cada navegador, perfil o dispositivo que utilices.
+
+
+### Recuperar una copia de una versión antigua
+
+La restauración permite elegir **Mantener la configuración actual**, **Usar el convenio actualizado** o **Restaurar también los ajustes de la copia**. Selecciona la primera opción si ya has configurado el nuevo cálculo; selecciona la segunda si tu aplicación quedó en modo manual. Las dos opciones recuperan el perfil, las horas de contrato, el saldo inicial, los horarios y los festivos sin importar los antiguos importes salariales. El IRPF y los ajustes de nómina actuales se mantienen; revisa esos valores si fuese la primera vez que configuras la app. Por defecto también se conservan los turnos y festivos existentes, y ante una coincidencia prevalece el registro local. Puedes desmarcarlo para sustituir los registros (se pedirá confirmación).
+Los ajustes manuales de cantidades mensuales que estaban en una unidad incompatible (por ejemplo, horas frente a turnos) se recalculan a partir de los horarios. El archivo de documentos de nómina no se altera.
+
+
+## Vacaciones y asuntos propios
+
+En Horarios, edita cualquier día y selecciona su tipo: Trabajo, Libre, Vacaciones o Asuntos propios. Para registrar varios días naturales seguidos, pulsa Registrar ausencia en la semana; se pide confirmación si se sustituyen fechas ya guardadas. Se conserva el contrato de cada semana. El importador intenta reconocer el texto VAC en las imágenes; revisa siempre los tipos de día y las fechas. Asuntos propios se pueden seleccionar durante la revisión y se introducen las horas y minutos previstos de ese turno.
+
+- Vacaciones: según el cuadrante facilitado, cada día natural acredita 1/7 de las horas de contrato semanal. Se redondea una vez al minuto para el conjunto de días de vacaciones de la semana. Ejemplo: contrato 20 h, 1 día VAC y 17 h 30 min de trabajo = 17 h 30 min + 2 h 51 min - 20 h = +21 min. Siete días VAC = 20 h de crédito y saldo cero.
+- Asuntos propios: acredita las horas previstas introducidas por el usuario, como si hubiese asistido al turno.
+- El débito diferencia las horas efectivamente trabajadas de las acreditadas. Las vacaciones y asuntos propios no generan complementos de trabajo efectivo, como nocturnidad, festivo trabajado y matinal. Las ausencias se exportan como eventos de día completo al calendario.
+- La fórmula de vacaciones es la inferida del ejemplo, no una confirmación general de todas las reglas de la empresa. Se mantiene la regla de sumar solamente semanas completas (viernes a jueves). El reconocimiento de enfermedad o baja avisa para su revisión, pero no se aplica una fórmula de baja no confirmada.
+- Los datos antiguos siguen funcionando; un día con turnos se considera Trabajo y un día sin turnos, Libre. Las ausencias nuevas quedan en la misma copia de seguridad de horarios y están separadas de las nóminas PDF.

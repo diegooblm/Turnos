@@ -63,3 +63,12 @@
 @media(min-width:541px){.worker-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 [hidden]{display:none!important}.settings-details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.settings-details summary{cursor:pointer;font-weight:650}.rate-summary{margin:12px -4px 0}.paydoc-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}.paydoc-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:10px;background:#e6f3ee;color:var(--teal)}.paydoc-icon svg{width:22px;height:22px}.paydoc-info{flex:1;min-width:0}.paydoc-info h3{overflow-wrap:anywhere}.paydoc-info .muted-note{overflow-wrap:anywhere;margin:3px 0}.paydoc-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.paydoc-preview{min-height:180px;background:#f4f6f7;border-radius:12px;overflow:hidden}.paydoc-preview iframe{width:100%;height:min(58vh,600px);border:0}.paydoc-preview img{display:block;width:100%;max-height:65vh;object-fit:contain}.inline-actions a.btn{text-decoration:none}.mobile-nav button{width:24%}.paydoc-row .icon-btn{width:36px;height:36px}.paydoc-row .icon-btn svg{width:18px;height:18px}@media(max-width:420px){.paydoc-row{padding:11px 9px;gap:8px}.paydoc-icon{width:30px;height:34px}.paydoc-actions{gap:4px}.paydoc-info h3{font-size:14px}}
+
+/* Absence categories use distinct text, borders, and patterns, not color alone. */
+.cal-day.vacation-day,.cal-day.inweek.vacation-day{background:repeating-linear-gradient(135deg,#fff1ce,#fff1ce 6px,#ffe7a7 6px,#ffe7a7 10px);color:#553b00;border:2px solid #aa7419}
+.cal-day.personal-day,.cal-day.inweek.personal-day{background:#eee5ff;color:#492177;border:2px dotted #7040a0}
+.cal-day.selected.vacation-day,.cal-day.selected.personal-day{border-color:#172e39;box-shadow:inset 0 0 0 2px #fff}
+.legend-vacation{background:repeating-linear-gradient(135deg,#fff1ce,#fff1ce 4px,#ffe7a7 4px,#ffe7a7 7px);color:#553b00;border:1px solid #aa7419}
+.legend-personal{background:#eee5ff;color:#492177;border:1px dotted #7040a0}
+.tag.vacation{background:#fff0c8;color:#654600;border:1px solid #d5ab52}.tag.personal{background:#eee5ff;color:#492177;border:1px dotted #7040a0}
+.absence-action{padding:0 16px 14px}.week-footer .muted{line-height:1.45}
